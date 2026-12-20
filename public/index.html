@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Goldplay — a clearly-labeled play-money casino demo. Virtual chips only. No real gambling, deposits, or prizes." />
+<title>Goldplay — Play-Money Casino Demo</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='88'>🎰</text></svg>" />
+<link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+
+<div class="demo-ribbon">PLAY-MONEY DEMO · VIRTUAL CHIPS ONLY · NO REAL GAMBLING</div>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-mark">♛</div>
+    <div>
+      <div class="brand-name">GOLD<span>PLAY</span></div>
+      <div class="brand-sub">demo casino · virtual currency</div>
+    </div>
+  </div>
+
+  <nav class="nav-tabs" aria-label="Games">
+    <button class="nav-tab active" data-view="lobby">Lobby</button>
+    <button class="nav-tab" data-view="slots">Slots</button>
+    <button class="nav-tab" data-view="blackjack">Blackjack</button>
+    <button class="nav-tab" data-view="roulette">Roulette</button>
+    <button class="nav-tab" data-view="crash">Crash</button>
+  </nav>
+
+  <div class="wallet-box">
+    <button class="icon-btn" id="soundToggle" title="Toggle sound" aria-label="Toggle sound">🔊</button>
+    <button class="ghost-btn" id="dailyBonusBtn" title="Claim 500 free chips (once per 24h)">🎁 Daily bonus</button>
+    <button class="ghost-btn" id="resetDemoBtn" title="Reset wallet to 1,000 chips">↺ Reset</button>
+    <div class="balance-chip" title="Virtual chips">🪙 <span id="balanceAmount">1,000</span></div>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ============ LOBBY ============ -->
+  <section class="view active" id="view-lobby">
+    <div class="hero">
+      <div class="hero-copy">
+        <div class="hero-tag">100% FREE · VIRTUAL PLAY MONEY</div>
+        <h1>Spin. Deal. <span class="gold-text">Cash out (pretend).</span></h1>
+        <p>Goldplay is a from-scratch demo casino built for fun and learning. Every chip is virtual, every game runs locally in your browser, and nobody wins or loses real money — ever.</p>
+        <div class="hero-actions">
+          <button class="cta-btn" data-goto="slots">Try the Slots →</button>
+          <button class="ghost-btn big" data-goto="blackjack">Deal me in</button>
+        </div>
+        <div class="hero-fineprint">No signup · no deposits · no prizes · no affiliation with any casino or game provider</div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="hero-card card-1">A♠</div>
+        <div class="hero-card card-2">K♥</div>
+        <div class="hero-card card-3">Q♦</div>
+        <div class="hero-chip chip-a">100</div>
+        <div class="hero-chip chip-b">25</div>
+      </div>
+    </div>
+
+    <h2 class="section-title">Game floor</h2>
+    <div class="game-grid">
+      <button class="game-card" data-goto="slots">
+        <div class="game-emoji">🎰</div>
+        <div class="game-name">Lucky Sevens</div>
+        <div class="game-desc">3×3 classic slot · 5 paylines · weighted reels</div>
+        <div class="game-foot"><span>Min 10 🪙</span><span class="go">Play →</span></div>
+      </button>
+      <button class="game-card" data-goto="blackjack">
+        <div class="game-emoji">🃏</div>
+        <div class="game-name">Blackjack</div>
+        <div class="game-desc">Dealer stands on 17 · blackjack pays 3:2</div>
+        <div class="game-foot"><span>Min 10 🪙</span><span class="go">Play →</span></div>
+      </button>
+      <button class="game-card" data-goto="roulette">
+        <div class="game-emoji">🎡</div>
+        <div class="game-name">Roulette</div>
+        <div class="game-desc">European single-zero wheel · dozens & straight-ups</div>
+        <div class="game-foot"><span>Min 10 🪙</span><span class="go">Play →</span></div>
+      </button>
+      <button class="game-card" data-goto="crash">
+        <div class="game-emoji">🚀</div>
+        <div class="game-name">Crash</div>
+        <div class="game-desc">Cash out before the curve busts · 4% house edge</div>
+        <div class="game-foot"><span>Min 10 🪙</span><span class="go">Play →</span></div>
+      </button>
+    </div>
+
+    <h2 class="section-title">Your demo stats</h2>
+    <div class="stats-row" id="statsRow">
+      <div class="stat"><div class="stat-value" id="statWagered">0</div><div class="stat-label">Chips wagered (all time)</div></div>
+      <div class="stat"><div class="stat-value" id="statBiggestWin">0</div><div class="stat-label">Biggest single win</div></div>
+      <div class="stat"><div class="stat-value" id="statRounds">0</div><div class="stat-label">Rounds played</div></div>
+      <div class="stat"><div class="stat-value" id="statNet">0</div><div class="stat-label">Net session result</div></div>
+    </div>
+
+    <div class="responsible">
+      <strong>Play-money only.</strong> Goldplay uses virtual chips with no monetary value. No deposit or withdrawal exists, and no outcome here reflects real-world gambling odds or products. If gambling stops being fun in real life, talk to a professional or a support line such as Gamblers Anonymous.
+    </div>
+  </section>
+
+  <!-- ============ SLOTS ============ -->
+  <section class="view" id="view-slots">
+    <div class="game-shell">
+      <div class="panel slot-machine">
+        <div class="machine-marquee">LUCKY SEVENS</div>
+        <div class="slot-grid" id="slotGrid" aria-label="Slot reels"></div>
+        <div class="slot-winline" id="slotWinLine">Place a bet and spin!</div>
+        <div class="controls-row">
+          <div class="bet-stepper">
+            <button class="step-btn" id="slotBetMinus" aria-label="Decrease bet">−</button>
+            <div class="bet-display"><span class="bet-label">BET</span><span id="slotBet">50</span></div>
+            <button class="step-btn" id="slotBetPlus" aria-label="Increase bet">+</button>
+          </div>
+          <button class="cta-btn big" id="slotSpinBtn">SPIN</button>
+        </div>
+      </div>
+      <aside class="panel side-panel">
+        <h3>Paytable <span class="muted">(per line, × bet)</span></h3>
+        <table class="paytable" id="slotPaytable"></table>
+        <h3>5 paylines</h3>
+        <p class="muted">Top row · middle row · bottom row · two diagonals. A line pays when all three symbols match left-to-right (any position on the line).</p>
+        <h3>Reel odds</h3>
+        <p class="muted">Reels use <code>Math.random()</code> with a weighted symbol table. Transparent, fun, and deliberately <em>not</em> casino-grade math.</p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ============ BLACKJACK ============ -->
+  <section class="view" id="view-blackjack">
+    <div class="game-shell">
+      <div class="panel bj-table">
+        <div class="bj-zone">
+          <div class="zone-label">DEALER <span class="total-badge" id="dealerTotal"></span></div>
+          <div class="cards-row" id="dealerCards"></div>
+        </div>
+        <div class="bj-message" id="bjMessage">Place your bet and press Deal.</div>
+        <div class="bj-zone">
+          <div class="zone-label">YOU <span class="total-badge" id="playerTotal"></span></div>
+          <div class="cards-row" id="playerCards"></div>
+        </div>
+        <div class="controls-row">
+          <div class="bet-stepper">
+            <button class="step-btn" id="bjBetMinus" aria-label="Decrease bet">−</button>
+            <div class="bet-display"><span class="bet-label">BET</span><span id="bjBet">50</span></div>
+            <button class="step-btn" id="bjBetPlus" aria-label="Increase bet">+</button>
+          </div>
+          <button class="cta-btn" id="bjDealBtn">Deal</button>
+          <button class="ghost-btn" id="bjHitBtn" disabled>Hit</button>
+          <button class="ghost-btn" id="bjStandBtn" disabled>Stand</button>
+          <button class="ghost-btn" id="bjDoubleBtn" disabled>Double</button>
+        </div>
+      </div>
+      <aside class="panel side-panel">
+        <h3>Rules</h3>
+        <ul class="rules-list">
+          <li>Single 52-card deck, reshuffled every shoe.</li>
+          <li>Dealer stands on all 17s (including soft 17).</li>
+          <li>Blackjack pays <strong>3:2</strong>.</li>
+          <li>Double down on any first two cards (draws exactly one).</li>
+          <li>Push returns your bet. No split, no insurance in this demo.</li>
+        </ul>
+        <div class="bj-rules-foot muted">Chips won/lost are virtual and mean nothing. This game is a simulation for entertainment only.</div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ============ ROULETTE ============ -->
+  <section class="view" id="view-roulette">
+    <div class="game-shell">
+      <div class="panel roulette-panel">
+        <canvas id="rouletteWheel" width="340" height="340" aria-label="Roulette wheel"></canvas>
+        <div class="roulette-pointer">▼</div>
+        <div class="roulette-message" id="rouletteMessage">Pick a bet type, choose your stake, spin.</div>
+        <div class="controls-row wrap">
+          <div class="bet-stepper">
+            <button class="step-btn" id="rouletteBetMinus" aria-label="Decrease bet">−</button>
+            <div class="bet-display"><span class="bet-label">BET</span><span id="rouletteBet">50</span></div>
+            <button class="step-btn" id="rouletteBetPlus" aria-label="Increase bet">+</button>
+          </div>
+          <button class="cta-btn big" id="rouletteSpinBtn">SPIN</button>
+        </div>
+      </div>
+      <aside class="panel side-panel">
+        <h3>Choose your bet</h3>
+        <div class="rbet-grid" id="rbetGrid">
+          <button class="rbet selected" data-rbet="red">Red <span>1:1</span></button>
+          <button class="rbet" data-rbet="black">Black <span>1:1</span></button>
+          <button class="rbet" data-rbet="even">Even <span>1:1</span></button>
+          <button class="rbet" data-rbet="odd">Odd <span>1:1</span></button>
+          <button class="rbet" data-rbet="low">1–18 <span>1:1</span></button>
+          <button class="rbet" data-rbet="high">19–36 <span>1:1</span></button>
+          <button class="rbet" data-rbet="dozen1">1st 12 <span>2:1</span></button>
+          <button class="rbet" data-rbet="dozen2">2nd 12 <span>2:1</span></button>
+          <button class="rbet" data-rbet="dozen3">3rd 12 <span>2:1</span></button>
+        </div>
+        <div class="straight-box">
+          <label for="straightNumber">Straight-up number <span class="muted">(0–36, pays 35:1)</span></label>
+          <div class="straight-row">
+            <input type="number" id="straightNumber" min="0" max="36" value="17" />
+            <button class="rbet" data-rbet="straight" id="straightBtn">Bet on number <span>35:1</span></button>
+          </div>
+        </div>
+        <h3>Recent results</h3>
+        <div class="history-row" id="rouletteHistory"><span class="muted">No spins yet</span></div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ============ CRASH ============ -->
+  <section class="view" id="view-crash">
+    <div class="game-shell">
+      <div class="panel crash-panel">
+        <canvas id="crashCanvas" width="640" height="320" aria-label="Crash curve"></canvas>
+        <div class="crash-multiplier" id="crashMultiplier">1.00×</div>
+        <div class="crash-message" id="crashMessage">Place a bet to launch. Cash out before it busts.</div>
+        <div class="controls-row wrap">
+          <div class="bet-stepper">
+            <button class="step-btn" id="crashBetMinus" aria-label="Decrease bet">−</button>
+            <div class="bet-display"><span class="bet-label">BET</span><span id="crashBet">50</span></div>
+            <button class="step-btn" id="crashBetPlus" aria-label="Increase bet">+</button>
+          </div>
+          <button class="cta-btn" id="crashPlaceBtn">PLACE BET</button>
+          <button class="cashout-btn" id="crashCashoutBtn" disabled>CASH OUT</button>
+        </div>
+      </div>
+      <aside class="panel side-panel">
+        <h3>How it works</h3>
+        <ul class="rules-list">
+          <li>Multiplier starts at 1.00× and climbs exponentially.</li>
+          <li>Bust point is drawn from <code>Math.random()</code> with a ~4% house edge.</li>
+          <li>Cash out any time before the bust to win <strong>bet × multiplier</strong>.</li>
+          <li>Bust at/below your cash-out moment = bet lost.</li>
+        </ul>
+        <h3>Recent busts</h3>
+        <div class="history-row" id="crashHistory"><span class="muted">No rounds yet</span></div>
+      </aside>
+    </div>
+  </section>
+
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<footer class="footer">
+  <div><strong>Goldplay</strong> — a play-money demo built from scratch. Virtual chips have no value. No gambling services offered or implied.</div>
+  <div class="muted">RNG: Math.random() · No network calls · No accounts · MIT licensed</div>
+</footer>
+
+<script src="/js/audio.js"></script>
+<script src="/js/wallet.js"></script>
+<script src="/js/slots.js"></script>
+<script src="/js/blackjack.js"></script>
+<script src="/js/roulette.js"></script>
+<script src="/js/crash.js"></script>
+<script src="/js/app.js"></script>
+</body>
+</html>
